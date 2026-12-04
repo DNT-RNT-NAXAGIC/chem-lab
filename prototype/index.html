@@ -148,6 +148,24 @@ function updateLiquid(){const v=+$("#volume").value,a=+$("#amount").value;$("#vo
 $$("[data-camera]").forEach(b=>b.addEventListener("click",()=>{$$("[data-camera]").forEach(x=>x.classList.toggle("active",x===b));toast(t("cameraChanged"))}));
 $("#runSimulation").addEventListener("click",()=>{const v=+$("#volume").value,a=+$("#amount").value,temp=+$("#temperature").value;const c=(a/v*100).toFixed(2);$("#result").innerHTML="<strong>"+t("resultLabel")+"</strong><br>"+t("resultTemp")+" <strong>"+c+" г/100 мл</strong> ("+t("resultConcentration")+").<br><span style='color:#91adb9'>"+t("resultNote")+"</span>";toast(t("simDone"))});
 $("#language").addEventListener("change",e=>setLang(e.target.value));$("#language2").addEventListener("change",e=>setLang(e.target.value));$("#profileBtn").addEventListener("click",()=>go("journal"));
+
+const researchRange=$("#researchValue"),researchOutput=$("#researchValueOut");
+if(researchRange&&researchOutput){
+ researchRange.addEventListener("input",()=>researchOutput.textContent=researchRange.value);
+ $("#runResearch").addEventListener("click",()=>{
+  const hypothesis=$("#researchGoal").value.trim();
+  const model=$("#researchModel").selectedOptions[0].text;
+  const condition=$("#researchCondition").value;
+  const value=researchRange.value;
+  $("#researchResult").innerHTML="<strong>Модельное наблюдение</strong><br>"+(hypothesis?"Гипотеза: "+hypothesis+"<br>":"Гипотеза не задана. ")+"Модель: "+model+". Параметр «"+condition+"»: "+value+".<br><span style='color:#91adb9'>В текущем макете результат демонстрационный. Полноценный движок должен рассчитывать научно обоснованные исходы.</span>";
+ });
+ $("#saveResearch").addEventListener("click",()=>{
+  const item={hypothesis:$("#researchGoal").value,model:$("#researchModel").value,condition:$("#researchCondition").value,value:researchRange.value,date:new Date().toISOString()};
+  try{const all=JSON.parse(localStorage.getItem("atomixResearch")||"[]");all.push(item);localStorage.setItem("atomixResearch",JSON.stringify(all));toast("Опыт сохранён в журнале этого браузера");}
+  catch(error){toast("Не удалось сохранить опыт");}
+ });
+}
+
 setLang("ru");updateLiquid();
 </script>
 </body>
