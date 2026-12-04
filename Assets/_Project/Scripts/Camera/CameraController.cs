@@ -24,8 +24,8 @@ namespace Atomix.CameraSystem
         private float yaw;
         private float pitch = 12f;
         private Vector3 currentOffset;
-        private Vector3 firstPersonOffset = new Vector3(0f, 1.62f, 0f);
-        private Vector3 thirdPersonOffset = new Vector3(0f, 1.75f, -3.4f);
+        private Vector3 firstPersonOffset = Vector3.zero;
+        private Vector3 thirdPersonOffset = new Vector3(0f, 0.15f, -3.4f);
 
         public CameraMode Mode => mode;
 
