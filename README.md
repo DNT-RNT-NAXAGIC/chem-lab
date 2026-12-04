@@ -1,30 +1,34 @@
-# Քիմիայի կաբինետ · Кабинет химии
+# ATOMIX — Virtual Science Laboratory
 
-Interactive Armenian/Russian school laboratory. React provides a small educational interface; Three.js renders actual movable vessels, stock bottles, liquids and furniture. No server is required for chemistry and no AI service supplies reaction results.
+ATOMIX is a mobile-first 3D educational science laboratory built with Unity 6 LTS, C# and URP.
 
-## Run and validate
+## Product direction
+- Android and iOS first; desktop Editor support for development.
+- Chemistry first, then Physics and Biology.
+- Free Lab and guided educational assignments.
+- First-person / third-person camera modes.
+- Armenian (HY), Russian (RU), English (EN).
+- Offline-first foundation. Supabase is planned for a later phase.
+- Scientific calculations are kept separate from Unity presentation.
 
-Use Node 22.13 or newer. `npm install`, `npm run dev`, `npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run build`. The Sites manifest identifies the existing deployment; do not register a second project.
+## Repository status
+This repository has been reset from the previous web-based chemistry lab to the ATOMIX Unity foundation. The previous source remains recoverable from Git history, but is no longer part of the current `main` tree.
 
-## Controls
+This commit contains the initial Unity source foundation and setup documentation. Unity-generated scene assets and platform build artifacts must be created/verified in Unity Editor on a computer; they are not fabricated as serialized scene files here.
 
-- Left drag: take a real object and move it. Double click or C: open/close a stock bottle.
-- While holding: Q/E or Shift + mouse: tilt; R: upright; Z/X: lower/raise. A/D: aspirate/dispense with a submerged pipette or dropper tip.
-- The receiving mouth must be below the pouring lip. Flow starts only when the free surface reaches the lip. The yellow ring indicates where the stream lands. Missed or overflowing liquid is accounted as waste.
-- Right drag: orbit. Middle drag or Shift + right drag: pan. WASD/arrows: translate camera when not holding an object. Wheel: zoom.
-- F or the focus icon: isolated inspection, mouse drag rotates in two axes through horizontal positions. Esc returns to the saved camera. Inspection pauses the experiment and rotates a copy, so examining a vessel cannot spill its contents. Distance is measured in scene units, not calibrated physical metres.
-- Place a vessel on the heater and click its temperature control. Put a vessel in the sink to wash it. Stir by moving a submerged glass rod. A funnel routes liquid only when seated above a vessel.
+## Start on a computer
+1. Install Unity Hub: https://unity.com/download
+2. Install a current Unity 6 LTS Editor.
+3. Create a new project using **Universal 3D (URP)** and name it `ATOMIX`.
+4. Close Unity, then copy this repository's `Assets/_Project` folder into the new project's `Assets/_Project` folder. Merge the `Packages` and `ProjectSettings` guidance from `Documentation/SETUP.md`; do not replace Unity-generated project settings blindly.
+5. Reopen the project and allow Unity to import scripts.
+6. Follow `Documentation/SETUP.md` to create scenes, Input Actions, prefabs and UI assets.
 
-## Modules and scientific scope
+## Architecture
+See `Documentation/ARCHITECTURE.md` and `Documentation/PHASE-1.md`.
 
-`chemistry`: quantities in mol, liquid volume in mL, proportional transfer, dilution, limiting reagents, heat and optical state. `reactions`: 22 stoichiometric recipes and separate indicator/binding observations, with educational source links. `simulation`: spatial interaction and waste accounting. `liquids`: cross-section integration for a horizontal free surface and angle-dependent pouring. `equipment` / `reagents`: profiles, capacities and 42 bilingual stock records. `rendering`: glass optics, materials and room. `particles`: pooled instanced precipitates, sediment, gas and evaporation visuals. `physics`: controls and optional synthesized audio. `ui`: React bridge and optional feature-detected WebMCP tools.
+## Safety and scientific scope
+ATOMIX is an educational simulation, not a substitute for supervised laboratory practice. The first phase focuses on navigation, interaction, localization and local persistence. Chemistry simulations will be introduced in a later phase with bounded, documented models. The app does not teach dangerous real-world procedures.
 
-Current molar composition is available beside the selected vessel. Stock labels give initial concentration; transferred/diluted contents are calculated from actual mol and mL. Solid stock quantities are grams, not fabricated liquid volume. No reaction is shown merely because two arbitrary names were selected.
-
-This is a bounded educational model, not a chemical prediction service. Only database reactions are supported. Additive liquid volumes, approximate solubility, accelerated kinetics/settling and lumped heat transfer are used. Colour follows Beer–Lambert-inspired absorption and indicator chemistry; coefficients are illustrative, not calibrated absorption spectra. Refraction is a screen-space approximation. Precipitate grains are magnified to make their formation visible; the model does not solve CFD, nucleation, full acid-base equilibrium, or every possible mixture. Source links document identities, phase, colours and equations, not these chosen animation rates. Dangerous real-world procedures are not provided.
-
-## Verification
-
-The deterministic suite checks volume and atom conservation, capacity boundaries, Cu(OH)2 stoichiometry and gradual formation, decanting, gas and heat, dissolution, optical dilution, submerged pipette transfer and horizontal liquid geometry under tilt. A separate browser acceptance run exercised physical mouse dragging, cap opening, keyboard tilt, two successive pours, volume conservation, precipitation, inspection, camera controls and Armenian localization with no JavaScript errors.
-
-Rendering uses static furniture batching, instanced particles, reusable geometry buffers, cached shadows and automatic resolution reduction on slow GPUs. 60 FPS is a target, not a guarantee; the local Intel HD Graphics 500 was substantially slower in the full room than in isolated inspection. State currently lasts until reload. Public hosting depends on the provider and cannot be guaranteed forever.
+## License
+No license has been selected yet. Do not assume the source is open for reuse until a license is added.
