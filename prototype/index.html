@@ -64,9 +64,7 @@ button,select,input{font:inherit}button{cursor:pointer;color:inherit}.app{max-wi
   <button class="experiment-card" data-experiment="temperature" data-kind="thermal"><span class="exp-icon">🌡️</span><span><h3 data-i18n="expTemp">Температура раствора</h3><p data-i18n="expTempSub">Как температура влияет на модель растворения</p></span><span class="arrow">›</span></button>
   <button class="experiment-card" data-experiment="ph" data-kind="solution"><span class="exp-icon">🎨</span><span><h3 data-i18n="expPh">Шкала pH</h3><p data-i18n="expPhSub">Знакомство с кислотностью на условных образцах</p></span><span class="arrow">›</span></button>
   <button class="experiment-card" data-experiment="density" data-kind="solution"><span class="exp-icon">⚖️</span><span><h3 data-i18n="expDensity">Плотность раствора</h3><p data-i18n="expDensitySub">Связь массы, объёма и плотности</p></span><span class="arrow">›</span></button>
-  <button class="experiment-card" data-reaction="neutralization" data-kind="reaction"><span class="exp-icon">⚗️</span><span><h3>Нейтрализация кислоты и щёлочи</h3><p>HCl + NaOH → соль и вода</p></span><span class="arrow">›</span></button>
-  <button class="experiment-card" data-reaction="gas" data-kind="reaction"><span class="exp-icon">🫧</span><span><h3>Выделение углекислого газа</h3><p>Уксусная кислота + гидрокарбонат натрия</p></span><span class="arrow">›</span></button>
-  <button class="experiment-card" data-reaction="precipitate" data-kind="reaction"><span class="exp-icon">🌫️</span><span><h3>Образование осадка</h3><p>Растворы солей → карбонат кальция</p></span><span class="arrow">›</span></button>
+  <button class="experiment-card" data-go="reactions" data-kind="reaction"><span class="exp-icon">⚗️</span><span><h3>Каталог химических реакций</h3><p>120 реакций · поиск, категории, уравнения и виртуальный запуск</p></span><span class="arrow">›</span></button>
  </div>
 </section>
 
@@ -158,7 +156,7 @@ $$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 $$("[data-nav]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.nav)));
 $$("[data-subject]").forEach(b=>b.addEventListener("click",()=>openSubject(b.dataset.subject)));
 $("[data-experiment]").forEach(b=>b.addEventListener("click",()=>selectExperiment(b.dataset.experiment)));
-$("[data-reaction]").forEach(b=>b.addEventListener("click",()=>openReaction(b.dataset.reaction)));
+
 $$("[data-filter]").forEach(b=>b.addEventListener("click",()=>{$$("[data-filter]").forEach(x=>x.classList.toggle("selected",x===b));$$("[data-kind]").forEach(card=>card.style.display=b.dataset.filter==="all"||card.dataset.kind===b.dataset.filter?"flex":"none")}));
 function updateLiquid(){const v=+$("#volume").value,a=+$("#amount").value;$("#volumeValue").textContent=v+" мл";$("#temperatureValue").textContent=$("#temperature").value+" °C";$("#amountValue").textContent=a+" г";$("#liquid").style.height=(30+v/250*45)+"%"}
 ["volume","temperature","amount"].forEach(id=>$("#"+id).addEventListener("input",updateLiquid));
