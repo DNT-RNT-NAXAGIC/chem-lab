@@ -134,7 +134,7 @@ let lang="ru",currentExperiment="dissolve";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 function t(k){return translations[lang][k]||translations.ru[k]||k}
 function setLang(v){lang=v;document.documentElement.lang=v;$$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;const value=t(k);if(k==="beakerCaption"){el.innerHTML=value.replace("H₂O","<b>H₂O</b>")}else el.textContent=value});$("#language").value=v;$("#language2").value=v}
-function go(id){$(".screen").forEach(s=>s.classList.toggle("active",s.id===id));$$(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.nav===id));if(id==="experiments"){$$(".nav-btn").forEach(b=>b.classList.remove("active"))}window.scrollTo({top:0,behavior:"smooth"})}
+function go(id){$$(".screen").forEach(s=>s.classList.toggle("active",s.id===id));$$(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.nav===id));if(id==="experiments"){$$(".nav-btn").forEach(b=>b.classList.remove("active"))}window.scrollTo({top:0,behavior:"smooth"})}
 function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove("show"),1900)}
 function openSubject(subject){if(subject==="chemistry"){go("experiments")}else{toast(t("notReady"))}}
 function selectExperiment(id){currentExperiment=id;const keys={dissolve:"expDissolve",temperature:"expTemp",ph:"expPh",density:"expDensity"};$("#experimentName").textContent=t(keys[id]||"expDissolve");go("lab");updateLiquid()}
