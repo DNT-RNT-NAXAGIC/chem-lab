@@ -58,12 +58,15 @@ button,select,input{font:inherit}button{cursor:pointer;color:inherit}.app{max-wi
 
 <section class="screen" id="experiments">
  <div class="page-title"><div class="eyebrow" data-i18n="chemistryLab">ХИМИЧЕСКАЯ ЛАБОРАТОРИЯ</div><h1 data-i18n="experimentsTitle">Эксперименты</h1><p data-i18n="experimentsSub">Выбери учебную модель. Значения в этом макете демонстрационные.</p></div>
- <div class="toolbar"><button class="selected" data-filter="all" data-i18n="allExperiments">Все</button><button data-filter="solution" data-i18n="solutions">Растворы</button><button data-filter="thermal" data-i18n="thermal">Тепловые явления</button></div>
+ <div class="toolbar"><button class="selected" data-filter="all" data-i18n="allExperiments">Все</button><button data-filter="reaction">Химические реакции</button><button data-filter="solution" data-i18n="solutions">Растворы</button><button data-filter="thermal" data-i18n="thermal">Тепловые явления</button></div>
  <div class="experiment-list">
   <button class="experiment-card" data-experiment="dissolve" data-kind="solution"><span class="exp-icon">🧪</span><span><h3 data-i18n="expDissolve">Растворение соли</h3><p data-i18n="expDissolveSub">Наблюдение растворения и изменения концентрации</p></span><span class="arrow">›</span></button>
   <button class="experiment-card" data-experiment="temperature" data-kind="thermal"><span class="exp-icon">🌡️</span><span><h3 data-i18n="expTemp">Температура раствора</h3><p data-i18n="expTempSub">Как температура влияет на модель растворения</p></span><span class="arrow">›</span></button>
   <button class="experiment-card" data-experiment="ph" data-kind="solution"><span class="exp-icon">🎨</span><span><h3 data-i18n="expPh">Шкала pH</h3><p data-i18n="expPhSub">Знакомство с кислотностью на условных образцах</p></span><span class="arrow">›</span></button>
   <button class="experiment-card" data-experiment="density" data-kind="solution"><span class="exp-icon">⚖️</span><span><h3 data-i18n="expDensity">Плотность раствора</h3><p data-i18n="expDensitySub">Связь массы, объёма и плотности</p></span><span class="arrow">›</span></button>
+  <button class="experiment-card" data-reaction="neutralization" data-kind="reaction"><span class="exp-icon">⚗️</span><span><h3>Нейтрализация кислоты и щёлочи</h3><p>HCl + NaOH → соль и вода</p></span><span class="arrow">›</span></button>
+  <button class="experiment-card" data-reaction="gas" data-kind="reaction"><span class="exp-icon">🫧</span><span><h3>Выделение углекислого газа</h3><p>Уксусная кислота + гидрокарбонат натрия</p></span><span class="arrow">›</span></button>
+  <button class="experiment-card" data-reaction="precipitate" data-kind="reaction"><span class="exp-icon">🌫️</span><span><h3>Образование осадка</h3><p>Растворы солей → карбонат кальция</p></span><span class="arrow">›</span></button>
  </div>
 </section>
 
@@ -82,6 +85,20 @@ button,select,input{font:inherit}button{cursor:pointer;color:inherit}.app{max-wi
  </div>
 </section>
 
+<section class="screen" id="reactions">
+ <div class="page-title"><div class="eyebrow">ATOMIX / REACTION ENGINE</div><h1>Химические реакции</h1><p>Выбери два реагента и запусти виртуальное смешивание. Движок проверит наличие реакции и сохранение числа атомов.</p></div>
+ <div class="lab-layout">
+  <div class="lab-stage" id="reactionStage"><span class="stage-label">ATOMIX / REACTION SIMULATION</span><div class="beaker"><div class="liquid" id="reactionLiquid"><div class="bubbles" id="reactionBubbles"></div></div></div><div class="stage-caption" id="reactionStageCaption">Ожидание реагентов</div></div>
+  <div class="panel control-panel"><h3>Реагенты</h3>
+   <div class="control"><label for="reactantA">Первое вещество</label><select id="reactantA" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0b1928;color:var(--text)"><option value="HCl">Соляная кислота (HCl), виртуальная модель</option><option value="CH3COOH">Уксусная кислота (CH₃COOH), модель</option><option value="CaCl2">Хлорид кальция (CaCl₂), модель</option><option value="NaOH">Гидроксид натрия (NaOH), модель</option><option value="NaHCO3">Гидрокарбонат натрия (NaHCO₃), модель</option><option value="Na2CO3">Карбонат натрия (Na₂CO₃), модель</option></select></div>
+   <div class="control"><label for="reactantB">Второе вещество</label><select id="reactantB" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0b1928;color:var(--text)"><option value="NaOH">Гидроксид натрия (NaOH), модель</option><option value="HCl">Соляная кислота (HCl), виртуальная модель</option><option value="NaHCO3">Гидрокарбонат натрия (NaHCO₃), модель</option><option value="CH3COOH">Уксусная кислота (CH₃COOH), модель</option><option value="Na2CO3">Карбонат натрия (Na₂CO₃), модель</option><option value="CaCl2">Хлорид кальция (CaCl₂), модель</option></select></div>
+   <div class="button-row"><button class="primary" id="runReaction">Провести реакцию</button><button class="secondary" id="resetReaction">Сбросить</button></div>
+   <div class="result" id="reactionResult" aria-live="polite">Выбери реагенты. Результат появится после запуска виртуальной реакции.</div>
+   <p class="footer-note">Только учебная виртуальная модель. Не является инструкцией для проведения опытов с реальными веществами.</p>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:16px"><h3>Что проверяет движок</h3><div class="activity"><div><b>Совпадение реагентов</b><small>Реакция запускается только для известной пары веществ</small></div><span class="status">ПРОВЕРКА</span></div><div class="activity"><div><b>Баланс атомов</b><small>Число атомов каждого элемента сохраняется</small></div><span class="status">АВТО</span></div><div class="activity"><div><b>Продукты и наблюдения</b><small>Уравнение, газ или осадок, краткое объяснение</small></div><span class="status">МОДЕЛЬ</span></div></div>
+</section>
 
 <section class="screen" id="research">
  <div class="page-title"><div class="eyebrow">ATOMIX / OPEN RESEARCH</div><h1>Свободное исследование</h1><p>Создавай собственные виртуальные эксперименты: формулируй гипотезу, выбирай доступные учебные модели веществ, меняй условия и сравнивай наблюдения.</p></div>
@@ -141,7 +158,8 @@ function selectExperiment(id){currentExperiment=id;const keys={dissolve:"expDiss
 $$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 $$("[data-nav]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.nav)));
 $$("[data-subject]").forEach(b=>b.addEventListener("click",()=>openSubject(b.dataset.subject)));
-$$("[data-experiment]").forEach(b=>b.addEventListener("click",()=>selectExperiment(b.dataset.experiment)));
+$("[data-experiment]").forEach(b=>b.addEventListener("click",()=>selectExperiment(b.dataset.experiment)));
+$("[data-reaction]").forEach(b=>b.addEventListener("click",()=>openReaction(b.dataset.reaction)));
 $$("[data-filter]").forEach(b=>b.addEventListener("click",()=>{$$("[data-filter]").forEach(x=>x.classList.toggle("selected",x===b));$$("[data-kind]").forEach(card=>card.style.display=b.dataset.filter==="all"||card.dataset.kind===b.dataset.filter?"flex":"none")}));
 function updateLiquid(){const v=+$("#volume").value,a=+$("#amount").value;$("#volumeValue").textContent=v+" мл";$("#temperatureValue").textContent=$("#temperature").value+" °C";$("#amountValue").textContent=a+" г";$("#liquid").style.height=(30+v/250*45)+"%"}
 ["volume","temperature","amount"].forEach(id=>$("#"+id).addEventListener("input",updateLiquid));
@@ -149,6 +167,17 @@ $$("[data-camera]").forEach(b=>b.addEventListener("click",()=>{$$("[data-camera]
 $("#runSimulation").addEventListener("click",()=>{const v=+$("#volume").value,a=+$("#amount").value,temp=+$("#temperature").value;const c=(a/v*100).toFixed(2);$("#result").innerHTML="<strong>"+t("resultLabel")+"</strong><br>"+t("resultTemp")+" <strong>"+c+" г/100 мл</strong> ("+t("resultConcentration")+").<br><span style='color:#91adb9'>"+t("resultNote")+"</span>";toast(t("simDone"))});
 $("#language").addEventListener("change",e=>setLang(e.target.value));$("#language2").addEventListener("change",e=>setLang(e.target.value));$("#profileBtn").addEventListener("click",()=>go("journal"));
 
+const reactionCatalog={
+ neutralization:{reactants:["HCl","NaOH"],equation:[{c:1,f:"HCl"},{c:1,f:"NaOH"}],products:[{c:1,f:"NaCl"},{c:1,f:"H2O"}],display:"HCl + NaOH → NaCl + H₂O",observation:"Модель нейтрализации: кислота и основание образуют соль и воду. Изменение pH показано качественно.",kind:"neutral"},
+ gas:{reactants:["CH3COOH","NaHCO3"],equation:[{c:1,f:"CH3COOH"},{c:1,f:"NaHCO3"}],products:[{c:1,f:"CH3COONa"},{c:1,f:"CO2"},{c:1,f:"H2O"}],display:"CH₃COOH + NaHCO₃ → CH₃COONa + CO₂↑ + H₂O",observation:"Образуется углекислый газ. В виртуальном сосуде видны пузырьки; также образуются ацетат натрия и вода.",kind:"gas"},
+ precipitate:{reactants:["CaCl2","Na2CO3"],equation:[{c:1,f:"CaCl2"},{c:1,f:"Na2CO3"}],products:[{c:1,f:"CaCO3"},{c:2,f:"NaCl"}],display:"CaCl₂ + Na₂CO₃ → CaCO₃↓ + 2NaCl",observation:"Образуется малорастворимый карбонат кальция. В виртуальном сосуде появляется белый осадок.",kind:"solid"}
+};
+function atomCounts(formula){const parts=formula.match(/[A-Z][a-z]?\\d*/g)||[];if(parts.join("")!==formula)return null;const counts={};for(const token of parts){const m=token.match(/^([A-Z][a-z]?)(\\d*)$/);counts[m[1]]=(counts[m[1]]||0)+Number(m[2]||1)}return counts}
+function isBalanced(r){const tally={};for(const [side,sign] of [[r.equation,1],[r.products,-1]])for(const item of side){const atoms=atomCounts(item.f);if(!atoms)return false;for(const [el,n] of Object.entries(atoms))tally[el]=(tally[el]||0)+sign*n*item.c}return Object.values(tally).every(n=>n===0)}
+function openReaction(id){const r=reactionCatalog[id];if(!r)return;$("#reactantA").value=r.reactants[0];$("#reactantB").value=r.reactants[1];$("#reactionResult").textContent="Реагенты выбраны. Нажми «Провести реакцию».";$("#reactionLiquid").style.height="35%";$("#reactionBubbles").style.display="none";$("#reactionStageCaption").textContent="Ожидание запуска";go("reactions")}
+function runReaction(){const a=$("#reactantA").value,b=$("#reactantB").value;const r=Object.values(reactionCatalog).find(x=>x.reactants.includes(a)&&x.reactants.includes(b));const out=$("#reactionResult"),liquid=$("#reactionLiquid"),bubbles=$("#reactionBubbles"),caption=$("#reactionStageCaption");bubbles.style.display="none";liquid.style.background="linear-gradient(180deg,#6de5e4aa,#2794b9cc)";if(!r){out.innerHTML="<strong>Реакция не найдена в каталоге.</strong><br>Для этой пары в текущей версии нет подтверждённой модели. Движок не будет придумывать продукты.";caption.textContent="Реакция не зарегистрирована";return}if(!isBalanced(r)){out.innerHTML="<strong>Ошибка проверки.</strong><br>Уравнение не прошло проверку баланса атомов и не может быть запущено.";caption.textContent="Проверка баланса не пройдена";return}if(r.kind==="gas"){bubbles.style.display="block";liquid.style.background="linear-gradient(180deg,#b6f4e8aa,#42b6a5cc)";caption.textContent="Выделение газа · CO₂↑"}else if(r.kind==="solid"){liquid.style.background="linear-gradient(180deg,#dce7e8cc,#9eabb7dd)";liquid.style.height="58%";caption.textContent="Образование белого осадка · CaCO₃↓"}else{liquid.style.background="linear-gradient(180deg,#75d9dbaa,#328daacc)";caption.textContent="Нейтрализация · образование воды и соли"}out.innerHTML="<strong>Реакция проведена в виртуальной модели</strong><br><b style='font-size:16px;color:#dff'>"+r.display+"</b><br>"+r.observation+"<br><span style='color:#91adb9'>Проверка сохранения атомов: пройдена. Это модель наблюдаемого процесса, не реальный лабораторный эксперимент.</span>"}
+$("#runReaction").addEventListener("click",runReaction);
+$("#resetReaction").addEventListener("click",()=>{$("#reactantA").value="HCl";$("#reactantB").value="NaOH";$("#reactionResult").textContent="Выбери реагенты. Результат появится после запуска виртуальной реакции.";$("#reactionLiquid").style.height="35%";$("#reactionLiquid").style.background="linear-gradient(180deg,#6de5e4aa,#2794b9cc)";$("#reactionBubbles").style.display="none";$("#reactionStageCaption").textContent="Ожидание реагентов"});
 const researchRange=$("#researchValue"),researchOutput=$("#researchValueOut");
 if(researchRange&&researchOutput){
  researchRange.addEventListener("input",()=>researchOutput.textContent=researchRange.value);
